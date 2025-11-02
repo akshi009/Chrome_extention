@@ -1,0 +1,13 @@
+{
+  "name": "MyDreamRun",
+  "version": "1.0.0",
+  "description": "fun, personal, almost like a running tracker but for your dream",
+  "manifest_version": 3,
+  "action": {
+    "default_popup": "index.html",
+    "default_icon": "logo.png"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self';"
+  }
+}

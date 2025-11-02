@@ -1,0 +1,150 @@
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dream Timer</title>
+    <style>
+      @keyframes shimmer {
+        0% {
+          background-position: -200% 0;
+        }
+        100% {
+          background-position: 200% 0;
+        }
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Inter", system-ui, sans-serif;
+        justify-content: center;
+        align-items: flex-start;
+        background: #0f172a;
+        min-width: 320px;
+        /* min-height: 320px; */
+        color: white;
+        padding: 20px;
+      }
+
+      .container {
+        width: 100%;
+        max-width: 420px;
+        overflow: hidden;
+        animation: fadeIn 0.6s ease-out;
+        padding-bottom: 15px;
+      }
+
+      /* TOP TIMER BAR */
+      #topTimer {
+        background: #047857;
+        color: white;
+        text-align: center;
+        justify-content: center;
+        /* padding: 8px 12px; */
+        font-size: 13px;
+      }
+
+      #page {
+        background: transparent;
+        padding: 12px 20px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 12px;
+        color: rgb(203, 215, 242);
+      }
+      /* TITLE */
+      h3 {
+        font-size: 16px;
+        text-align: center;
+        font-weight: 600;
+        margin-bottom: 10px;
+      }
+
+      /* INPUTS */
+      input[type="date"] {
+        width: 100%;
+        padding: 8px 10px;
+        margin-bottom: 10;
+        margin-top: 5;
+        font-size: 13px;
+        font-weight: 500;
+        color: #1a1d26;
+        background: #c5d9ed;
+        border-radius: 6px;
+        border: 1px solid  #c5d9ed;
+        transition: all 0.2s ease;
+        box-shadow: none;
+      }
+
+      input[type="date"]:focus {
+        border-color: #3b82f6;
+        outline: none;
+        background: #212427;
+        box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2);
+      }
+
+      /* BUTTON */
+      button {
+        padding: 9px;
+        margin-top: 10;
+        width: 100%;
+        border-radius: 6px;
+        background: linear-gradient(135deg, #2563eb, #1e40af);
+        color: white;
+        font-size: 13px;
+        font-weight: 600;
+        border: none;
+        cursor: pointer;
+        /* box-shadow: 0 4px 10px rgba(37, 99, 235, 0.3); */
+        transition: all 0.3s ease;
+      }
+
+      button:hover {
+        background: linear-gradient(135deg, #1d4ed8, #1e3a8a);
+        transform: translateY(-1px);
+      }
+
+      /* RESPONSIVE */
+      @media (max-width: 600px) {
+        #topTimer {
+          font-size: 12px;
+          padding: 7px 10px;
+        }
+        h3 {
+          font-size: 15px;
+        }
+      }
+
+      button {
+        margin-top: 8px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div id="topTimer">
+        <span><span class="emoji">⏳</span>No timer running</span>
+      </div>
+
+      <div id="page"></div>
+    </div>
+
+    <script src="index.js"></script>
+  </body>
+</html>
