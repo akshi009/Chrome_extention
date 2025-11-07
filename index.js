@@ -4,6 +4,8 @@ const progress = document.getElementById("progress");
 let timerInterval = null;
 const topTimer = document.getElementById("topTimer");
 const page = document.createElement("div");
+const reset = document.createElement("button");
+reset.textContent = "Reset Dream Timer";
 
 // setTimer.addEventListener("click", () => {
 page.innerHTML = "";
@@ -109,17 +111,26 @@ function startcountDown(start, end) {
     const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
     const seconds = Math.floor((distance % (1000 * 60)) / 1000);
 
-    topTimer.innerHTML = `<span><span class="emoji"></span>${days}d ${hours}h ${minutes}m ${seconds}s left to your Dream Day!</span>`;
+    topTimer.innerHTML = `
+    <span>
+      <span class="emoji"></span>
+      <span style="font-size: 20px; margin-bottom: 3px; display: inline-block;">
+        ${days}d ${hours}h ${minutes}m ${seconds}s
+      </span>
+      <br> left to your Dream Day!
+    </span>
+  `;  
   }, 1000);
 
-  // Trigger immediately so you don't wait 1 second for first update
-  const now = new Date().getTime();
-  const distance = endDate - now;
-  const days = Math.floor(distance / (1000 * 60 * 60 * 24));
-  const hours = Math.floor(
-    (distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)
-  );
-  const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-  const seconds = Math.floor((distance % (1000 * 60)) / 1000);
-  topTimer.innerHTML = `<span><span class="emoji"></span>${days}d ${hours}h ${minutes}m ${seconds}s left to your Dream Day!</span>`;
+}
+if (localStorage.getItem("startDate") && localStorage.getItem("endDate")) {
+  options.innerHTML = "";
+  heading.textContent = "";
+  options.appendChild(reset);
+  reset.addEventListener("click", () => {
+    options.innerHTML = "";
+    options.appendChild(todayDiv);
+    options.appendChild(manualDiv);
+    options.appendChild(start);
+  });
 }
